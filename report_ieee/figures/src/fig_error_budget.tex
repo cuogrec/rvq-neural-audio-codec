@@ -1,0 +1,27 @@
+% Ngân sách sai số của codec C = 32 (hai giai đoạn). Số liệu: results/error_budget.csv, dòng C32_v5b (src/eval/error_budget.py)
+\documentclass[tikz,border=0pt]{standalone}
+\input{figures/src/style}
+% chỉ giữ các dòng của mô hình C32_v5b
+\pgfplotsset{only best/.style={x filter/.code={\edef\tmpa{\thisrow{model}}\edef\tmpb{C32_v5b}\ifx\tmpa\tmpb\else\def\pgfmathresult{}\fi}}}
+\begin{document}
+\begin{tikzpicture}
+\pgfplotsset{khung/.style={width=214pt, height=98pt, xmin=-1.6, xmax=3.6, ymin=0, ymax=66}}
+\begin{axis}[khung, ybar stacked, bar width=22pt,
+  xtick={-1,0,1,2,3}, xticklabels={{0,5},1,2,4,8}, xtick style={draw=none}, ytick={0,20,40,60},
+  xlabel={Bitrate (kbps)}, ylabel={Năng lượng sai số (\%)}, ylabel shift=-3pt,
+  legend style={at={(1,1.02)}, anchor=north east}, legend image code/.code={\fill[#1,draw=none] (0,-2.2pt) rectangle (8pt,3.4pt);},
+  reverse legend]
+\addplot[fill=cTwo, draw=none, only best] table[col sep=comma, x expr={ln(\thisrow{kbps})/ln(2)}, y expr=100*\thisrow{err_ae}] {\res/error_budget.csv};
+\addlegendentry{encoder--decoder}
+\addplot[fill=cRvq, draw=none, only best] table[col sep=comma, x expr={ln(\thisrow{kbps})/ln(2)}, y expr=100*\thisrow{err_q}] {\res/error_budget.csv};
+\addlegendentry{lượng tử hóa (RVQ)}
+\end{axis}
+% nhãn trên đỉnh cột: tỉ phần sai số do lượng tử, công thức (6)
+\begin{axis}[khung, axis lines=none, ymajorgrids=false]
+\addplot[only best, only marks, mark=none, point meta=explicit,
+  nodes near coords={\pgfmathprintnumber[fixed, precision=0]{\pgfplotspointmeta}\%},
+  every node near coord/.append style={anchor=south, inner sep=2pt, text=black}]
+  table[col sep=comma, x expr={ln(\thisrow{kbps})/ln(2)}, y expr=100*\thisrow{err_total}, meta expr=100*\thisrow{share_q}] {\res/error_budget.csv};
+\end{axis}
+\end{tikzpicture}
+\end{document}

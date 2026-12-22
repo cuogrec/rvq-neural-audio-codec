@@ -1,0 +1,25 @@
+% Huấn luyện dài với tốc độ học cố định: C32_v5, bước 20 000 -> 100 000.
+% Số liệu: results/train_C32_v5_100k.csv (đổi từ log bằng src/eval/error_budget.py)
+\documentclass[tikz,border=0pt]{standalone}
+\input{figures/src/style}
+\begin{document}
+\begin{tikzpicture}
+\pgfplotsset{khung/.style={width=214pt, height=52pt, xmin=20, xmax=101, xtick={20,40,60,80,100},
+  yticklabel style={text width=17pt, align=right}, ylabel shift=-3pt},
+  diem/.style={only marks, mark=*, mark size=0.9pt, cRef!80}}
+\begin{axis}[khung, name=a, xticklabels={}, ymin=0, ymax=0.085, ytick={0,0.04,0.08}, scaled y ticks=false,
+  yticklabels={0,{0,04},{0,08}}, ylabel={$L_t$}]
+  \addplot[diem] table[col sep=comma, x expr=\thisrow{step}/1000, y=l1] {\res/train_C32_v5_100k.csv};
+  \addplot[cTwo, no markers] table[col sep=comma, x expr=\thisrow{step}/1000, y=l1_med] {\res/train_C32_v5_100k.csv};
+  \draw[densely dashed, black!60, line width=0.6pt] (axis cs:40,0) -- (axis cs:40,0.085);
+  \node[anchor=north east, inner sep=2pt] at (axis cs:40,0.085) {bản được chọn};
+\end{axis}
+\begin{axis}[khung, name=b, at={(a.south west)}, anchor=north west, yshift=-9pt, ymode=log, ymin=5e-5, ymax=6e-2,
+  ytick={1e-4,1e-3,1e-2}, yticklabels={$10^{-4}$,$10^{-3}$,$10^{-2}$}, yminorticks=false,
+  ylabel={$L_{\mathrm{cmt}}$}, xlabel={Bước huấn luyện (nghìn)}, xlabel shift=-2pt]
+  \addplot[diem] table[col sep=comma, x expr=\thisrow{step}/1000, y=commit] {\res/train_C32_v5_100k.csv};
+  \addplot[cTwo, no markers] table[col sep=comma, x expr=\thisrow{step}/1000, y=commit_med] {\res/train_C32_v5_100k.csv};
+  \draw[densely dashed, black!60, line width=0.6pt] (axis cs:40,5e-5) -- (axis cs:40,6e-2);
+\end{axis}
+\end{tikzpicture}
+\end{document}

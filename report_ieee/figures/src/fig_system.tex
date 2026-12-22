@@ -1,0 +1,57 @@
+% Sơ đồ hệ thống (a) và nguyên lý RVQ (b). Hình tự vẽ.
+\documentclass[tikz,border=0pt]{standalone}
+\input{figures/src/style}
+\begin{document}
+\begin{tikzpicture}[x=1pt, y=1pt, >={Stealth[length=4pt,width=3.4pt]}, line width=0.6pt,
+  blk/.style={draw=black!70, fill=white, minimum height=27pt, align=center, inner sep=2pt},
+  net/.style={blk, fill=cTwo!12},
+  vq/.style={blk, fill=cRvq!16},
+  lab/.style={inner sep=1pt, text=black},
+  grp/.style={draw=black!35, densely dashed, line width=0.5pt, rounded corners=2pt}]
+% ---------- (a) hệ thống ----------
+\node[net, minimum width=62pt] (enc) at (66,0) {Encoder $E_\theta$\\tốc độ $\div 320$};
+\node[vq,  minimum width=58pt] (rvq) at (164,0) {RVQ\\$n_q$ tầng};
+\node[vq,  minimum width=58pt] (dq)  at (164,-59) {Tra sổ mã\\và cộng};
+\node[net, minimum width=62pt] (dec) at (66,-59) {Decoder $G_\phi$\\tốc độ $\times 320$};
+\node[blk, minimum width=30pt, minimum height=24pt, fill=black!6] (ch) at (236,-29.5) {Kênh};
+\node[lab, anchor=east] (x)  at (12,0)   {$\mathbf{x}$};
+\node[lab, anchor=east] (xh) at (12,-59) {$\hat{\mathbf{x}}$};
+\draw[->] (x) -- (enc);
+\draw[->] (enc) -- node[lab, above=1pt] {$\mathbf{z}_t$} (rvq);
+\draw[->] (rvq) -- (236,0) -- (ch);
+\node[lab, anchor=south west] at (205,1.5) {$k_1\ldots k_{n_q}$};
+\draw[->] (ch) -- (236,-59) -- (dq);
+\node[lab, anchor=north west] at (205,-60.5) {$k_1\ldots k_{n_q}$};
+\draw[->] (dq) -- node[lab, below=1pt] {$\hat{\mathbf{z}}_t$} (dec);
+\draw[->] (dec) -- (xh);
+\draw[<->, line width=0.5pt, black!55] (rvq) -- node[lab, fill=white, inner sep=1.5pt] {sổ mã dùng chung} (dq);
+\begin{scope}[on background layer]
+  \node[grp, fit={(25,19) (201,-17)}, inner sep=0pt] (tx) {};
+  \node[grp, fit={(25,-42) (201,-78)}, inner sep=0pt] (rx) {};
+\end{scope}
+\node[lab, anchor=south west] at (25,19.5) {Bộ phát};
+\node[lab, anchor=north west] at (25,-78.5) {Bộ thu};
+\node[lab, anchor=north] at (126,-92) {(a)};
+% ---------- (b) RVQ ----------
+\begin{scope}[yshift=-157pt]
+  \tikzset{sub/.style={draw=black!70, circle, minimum size=9pt, inner sep=0pt},
+           stg/.style={vq, minimum width=36pt, minimum height=20pt}}
+  \foreach \m/\xb in {1/42,2/109,n_q/203} {
+    \node[sub] (s\m) at (\xb+22,0) {$-$};
+    \node[stg] (q\m) at (\xb,27) {Tầng $\m$};
+    \draw[->] (\xb-9,0) -- (\xb-9,17);
+    \draw[->] (q\m.east) -| node[lab, right=1pt, pos=0.78] {$\mathbf{e}_{\m,k_{\m}}$} (s\m.north);
+    \draw[->] (q\m.north) -- ++(0,11) node[lab, above] {$k_{\m}$};
+  }
+  \node[lab, anchor=east] (r0) at (13,0) {$\mathbf{z}_t$};
+  \draw[->] (r0) -- (s1);
+  \draw[->] (s1) -- node[lab, below=1pt, pos=0.45] {$\mathbf{r}_1$} (s2);
+  \draw (s2) -- node[lab, below=1pt, pos=0.6] {$\mathbf{r}_2$} (156,0);
+  \node[lab] at (165,0) {$\cdots$};
+  \draw[->] (174,0) -- (sn_q);
+  \draw[->] (sn_q) -- ++(20,0) node[lab, below=1pt, pos=0.85] {$\mathbf{r}_{n_q}$};
+  \node[lab, anchor=north] at (126,-13) {(b)};
+\end{scope}
+\path (0,0) -- (252,0);
+\end{tikzpicture}
+\end{document}

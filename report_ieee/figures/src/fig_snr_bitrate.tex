@@ -1,0 +1,28 @@
+% SNR theo bitrate trước và sau khi đổi cách huấn luyện.
+% Số liệu (200 câu test-clean, src/codec/eval_snqr.py): results/snqr.csv (đồng thời), snqr_v4_c16.csv và snqr_v5b.csv (hai giai đoạn)
+\documentclass[tikz,border=0pt]{standalone}
+\input{figures/src/style}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=214pt, height=112pt, xmode=log, log basis x=2, xmin=0.44, xmax=9.2, ymin=-4.4, ymax=9.9,
+  xtick={0.5,1,2,4,8}, xticklabels={{0,5},1,2,4,8}, ytick={-3,0,3,6,9},
+  xlabel={Bitrate (kbps)}, ylabel={SNR (dB)}, ylabel shift=-3pt, mark indices={1,2,4,8,16}]
+\addplot[cRef, densely dashed, line width=0.7pt, mark=none, domain=0.44:9.2, samples=2] {7.855};
+\node[anchor=south west, inner sep=1.5pt, text=black!75] at (axis cs:0.46,7.86) {trần khi bỏ lượng tử, $C=32$: 7,9 dB};
+\addplot[cRef, densely dashed, line width=0.7pt, mark=none, domain=0.44:9.2, samples=2] {0};
+\node[anchor=south east, inner sep=1.5pt, text=black!75] at (axis cs:9.1,0) {đầu ra im lặng: 0 dB};
+\addplot[cJoint, mark=*, mark options={fill=cJoint, draw=white, line width=0.3pt}]
+  table[col sep=comma, y=snr, x expr={(\thisrow{C}==16 && \thisrow{n_q}>0) ? \thisrow{kbps} : nan}] {\res/snqr.csv};
+\addplot[cJoint, mark=square*, mark options={fill=cJoint, draw=white, line width=0.3pt}]
+  table[col sep=comma, y=snr, x expr={(\thisrow{C}==32 && \thisrow{n_q}>0) ? \thisrow{kbps} : nan}] {\res/snqr.csv};
+\addplot[cJoint, mark=triangle*, mark options={fill=cJoint, draw=white, line width=0.3pt}]
+  table[col sep=comma, y=snr, x expr={(\thisrow{C}==64 && \thisrow{n_q}>0) ? \thisrow{kbps} : nan}] {\res/snqr.csv};
+\addplot[cTwo, mark=*, mark options={fill=cTwo, draw=white, line width=0.3pt}]
+  table[col sep=comma, y=snr, x expr={(\thisrow{C}==16 && \thisrow{n_q}>0) ? \thisrow{kbps} : nan}] {\res/snqr_v4_c16.csv};
+\addplot[cTwo, mark=square*, mark options={fill=cTwo, draw=white, line width=0.3pt}]
+  table[col sep=comma, y=snr, x expr={(\thisrow{C}==32 && \thisrow{n_q}>0) ? \thisrow{kbps} : nan}] {\res/snqr_v5b.csv};
+\node[anchor=west] at (axis cs:2.35,3.9) {hai giai đoạn, $C=16$ và $32$};
+\node[anchor=north east] at (axis cs:9.1,-0.35) {đồng thời, $C=16$, $32$, $64$};
+\end{axis}
+\end{tikzpicture}
+\end{document}

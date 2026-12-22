@@ -1,0 +1,27 @@
+% ViSQOL theo bitrate. Số liệu: results/eval_baselines_mean.csv (10 câu), results/eval_codec_mean.csv (3 câu) - src/eval/eval_baselines.m
+\documentclass[tikz,border=0pt]{standalone}
+\input{figures/src/style}
+% chỉ giữ các dòng có cột #1 bằng chuỗi #2
+\pgfplotsset{only rows/.style 2 args={x filter/.code={\edef\tmpa{\thisrow{#1}}\edef\tmpb{#2}\ifx\tmpa\tmpb\else\def\pgfmathresult{}\fi}}}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=214pt, height=118pt, xmode=log, log basis x=2, xmin=0.42, xmax=300, ymin=0.9, ymax=5.45,
+  xtick={0.5,1,2,4,8,16,32,64,128,256}, xticklabels={{0,5},1,2,4,8,16,32,64,128,256}, ytick={1,2,3,4,5},
+  xlabel={Bitrate (kbps, thang log)}, ylabel={ViSQOL (MOS-LQO)}, ylabel shift=-3pt]
+\addplot[cRef, mark=square*, mark size=1.4pt, only rows={method}{PCM}] table[col sep=comma, x=kbps, y=mean_visqol] {\res/eval_baselines_mean.csv};
+\addplot[cAdpcm, mark=diamond*, mark size=2.2pt, only rows={method}{ADPCM}] table[col sep=comma, x=kbps, y=mean_visqol] {\res/eval_baselines_mean.csv};
+\addplot[cRvq, mark=*, only rows={method}{RVQ}] table[col sep=comma, x=kbps, y=mean_visqol] {\res/eval_baselines_mean.csv};
+\addplot[black, only marks, mark=star, mark size=2.6pt, line width=0.7pt, only rows={method}{mu-law}] table[col sep=comma, x=kbps, y=mean_visqol] {\res/eval_baselines_mean.csv};
+\addplot[cJoint, mark=triangle*, mark size=2pt, only rows={method}{C64}] table[col sep=comma, x=kbps, y=mean_visqol] {\res/eval_codec_mean.csv};
+\addplot[cJoint, mark=square*, mark size=1.5pt, only rows={method}{C32}] table[col sep=comma, x=kbps, y=mean_visqol] {\res/eval_codec_mean.csv};
+\addplot[cTwo, mark=square*, mark size=1.5pt, only rows={method}{C32_v5b}] table[col sep=comma, x=kbps, y=mean_visqol] {\res/eval_codec_mean.csv};
+\node[anchor=west] at (axis cs:104,3.55) {PCM};
+\node[anchor=east] at (axis cs:33,4.42) {ADPCM};
+\node[anchor=east] at (axis cs:15.5,3.32) {RVQ dạng sóng};
+\node[anchor=south, inner sep=3pt] at (axis cs:112,4.9) {luật $\mu$};
+\node[anchor=west] at (axis cs:0.44,2.42) {neural, hai giai đoạn ($C=32$)};
+\node[anchor=west] at (axis cs:9,1.84) {đồng thời ($C=64$)};
+\node[anchor=west] at (axis cs:9,1.24) {đồng thời ($C=32$)};
+\end{axis}
+\end{tikzpicture}
+\end{document}

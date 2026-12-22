@@ -1,0 +1,19 @@
+% SQNR theo số bit/mẫu trên dạng sóng. Số liệu: results/sqnr_pcm.csv, sqnr_vq_D8.csv, sqnr_rvq_D8_K256.csv (src/baseline/sweep_sqnr_bits.m)
+\documentclass[tikz,border=0pt]{standalone}
+\input{figures/src/style}
+\begin{document}
+\begin{tikzpicture}
+\begin{axis}[width=212pt, height=108pt, xmin=0, xmax=8.35, ymin=-18, ymax=42,
+  xlabel={Số bit trên mỗi mẫu, $R$ (bit/mẫu)}, ylabel={SQNR (dB)}, ylabel shift=-3pt,
+  xtick={0,1,...,8}, ytick={-15,0,15,30}]
+\addplot[cRef, densely dashed, line width=0.7pt, domain=1:5.4, samples=2] {13.666 + 6.02*(x-1)};
+\node[anchor=east, text=black!75] at (axis cs:4.05,36.5) {dốc lý tưởng 6,02 dB/bit};
+\addplot[cRef, mark=square*] table[col sep=comma, x=R, y=sqnr] {\res/sqnr_pcm.csv};
+\addplot[cAdpcm, mark=triangle*, mark size=2.1pt] table[col sep=comma, x=R, y=sqnr] {\res/sqnr_vq_D8.csv};
+\addplot[cRvq, mark=*] table[col sep=comma, x=R, y=sqnr] {\res/sqnr_rvq_D8_K256.csv};
+\node[anchor=west] at (axis cs:5.75,37.6) {RVQ, 1--8 tầng};
+\node[anchor=west] at (axis cs:4.35,4.8) {PCM đều};
+\node[anchor=west, align=left] at (axis cs:-0.02,20.5) {VQ một tầng};
+\end{axis}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,38 @@
+% Phần khai báo dùng chung cho mọi hình của báo cáo IEEE.
+% Chữ trong hình: 8 pt, cùng họ Times với bài (yêu cầu của template IEEE). Bề rộng tối đa một cột: 252 pt.
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{tgtermes}
+\usepackage{amsmath}
+\usepackage[varg]{newtxmath}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{groupplots}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds}
+% Màu đi theo đối tượng, giữ nguyên ở mọi hình
+\definecolor{cTwo}{HTML}{257DE0}    % codec neural, huấn luyện hai giai đoạn
+\definecolor{cJoint}{HTML}{F47230}  % codec neural, huấn luyện đồng thời
+\definecolor{cRvq}{HTML}{00B894}    % RVQ
+\definecolor{cAdpcm}{HTML}{6A4CE2}  % ADPCM
+\definecolor{cRef}{HTML}{8C8C8C}    % tín hiệu gốc, PCM, mốc so sánh
+\definecolor{cGrid}{HTML}{E3E3E3}
+\definecolor{cAxis}{HTML}{7A7A7A}
+\newcommand{\res}{data}  % bản sao results/*.csv, do build.ps1 chép sang
+\AtBeginDocument{\fontsize{8}{9.5}\selectfont}
+\pgfplotsset{
+  every axis/.append style={
+    scale only axis,
+    axis line style={cAxis, line width=0.4pt},
+    axis lines*=left,
+    tick style={cAxis, line width=0.4pt},
+    major tick length=2pt,
+    ymajorgrids, major grid style={cGrid, line width=0.4pt},
+    tick label style={font=\fontsize{8}{9}\selectfont, /pgf/number format/use comma, /pgf/number format/1000 sep={}},
+    label style={font=\fontsize{8}{9}\selectfont},
+    legend style={draw=none, fill=none, font=\fontsize{8}{9}\selectfont, inner sep=1pt, row sep=-1pt},
+    legend cell align=left,
+    line width=1pt, mark size=1.8pt,
+    every axis plot/.append style={line join=round},
+  },
+}
+\tikzset{every picture/.append style={line cap=round, font=\fontsize{8}{9}\selectfont}}
